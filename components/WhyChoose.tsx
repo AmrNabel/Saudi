@@ -1,15 +1,27 @@
-import React from 'react'
-import { Percent, Clock, BarChart3, Network, Users2, Globe2 } from 'lucide-react'
-import { StatProps } from '../types'
-import { Box, Container, Typography } from '@mui/material'
+import React from 'react';
+import {
+  Percent,
+  Clock,
+  BarChart3,
+  Network,
+  Users2,
+  Globe2,
+} from 'lucide-react';
+import { StatProps } from '../types';
+import { Box, Container, Typography } from '@mui/material';
 
-const StatCard: React.FC<StatProps> = ({ title, description, Icon, iconUrl }) => (
+const StatCard: React.FC<StatProps> = ({
+  title,
+  description,
+  Icon,
+  iconUrl,
+}) => (
   <Box
     sx={{
       p: 3,
       pt: 4,
       borderTop: 1,
-      borderColor: 'grey.200'
+      borderColor: 'grey.200',
     }}
   >
     {iconUrl ? (
@@ -20,7 +32,7 @@ const StatCard: React.FC<StatProps> = ({ title, description, Icon, iconUrl }) =>
           mb: 2,
           backgroundImage: `url(${iconUrl})`,
           backgroundSize: 'cover',
-          backgroundPosition: 'center'
+          backgroundPosition: 'center',
         }}
       />
     ) : (
@@ -35,7 +47,7 @@ const StatCard: React.FC<StatProps> = ({ title, description, Icon, iconUrl }) =>
         fontSize: 'clamp(1.25rem, 2.5vw + 0.5rem, 1.75rem)', // 28px base, responsive
         fontFamily: '"Poppins", sans-serif',
         fontWeight: 500,
-        color: '#282b26'
+        color: '#282b26',
       }}
     >
       {title}
@@ -46,20 +58,20 @@ const StatCard: React.FC<StatProps> = ({ title, description, Icon, iconUrl }) =>
         fontSize: 'clamp(1rem, 1.5vw + 0.5rem, 1.25rem)', // 20px base, responsive
         fontFamily: '"Inter", sans-serif',
         fontWeight: 400,
-        color: '#50564d'
+        color: '#50564d',
       }}
     >
       {description}
     </Typography>
   </Box>
-)
+);
 
 const WhyChoose: React.FC = () => {
   return (
     <Box
       sx={{
         py: { xs: 10, md: 12 },
-        bgcolor: 'background.paper'
+        bgcolor: 'background.paper',
       }}
     >
       <Container maxWidth='xl'>
@@ -70,7 +82,7 @@ const WhyChoose: React.FC = () => {
               fontSize: 'clamp(2rem, 4vw + 1rem, 3rem)', // 48px base, responsive
               fontFamily: '"Poppins", sans-serif',
               fontWeight: 600,
-              mb: 1.5
+              mb: 1.5,
             }}
           >
             Why Investors Choose{' '}
@@ -79,7 +91,7 @@ const WhyChoose: React.FC = () => {
               sx={{
                 background: 'linear-gradient(135.54deg, #2a8357, #70c89d)',
                 WebkitBackgroundClip: 'text',
-                color: 'transparent'
+                color: 'transparent',
               }}
             >
               Saudi Arabia
@@ -92,19 +104,20 @@ const WhyChoose: React.FC = () => {
             sx={{
               maxWidth: 'md',
               mx: 'auto',
-              fontSize: 'clamp(1rem, 1.5vw + 0.5rem, 1.5rem)' // 24px max
+              fontSize: 'clamp(1rem, 1.5vw + 0.5rem, 1.5rem)', // 24px max
             }}
           >
-            Saudi Arabia is one of the world&apos;s fastest-growing investment hubs —
-            backed by Vision 2030, massive economic diversification, and unprecedented
-            opportunities.
+            Saudi Arabia is one of the world&apos;s fastest-growing investment
+            hubs — backed by Vision 2030, massive economic diversification, and
+            unprecedented opportunities.
           </Typography>
         </Box>
 
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' }
+            gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
+            gap: 3,
           }}
         >
           {/* Row 1 */}
@@ -161,7 +174,7 @@ const WhyChoose: React.FC = () => {
         </Box>
       </Container>
     </Box>
-  )
-}
+  );
+};
 
-export default WhyChoose
+export default WhyChoose;
