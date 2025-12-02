@@ -1,49 +1,37 @@
-import { Suspense } from 'react';
-import Box from '@mui/material/Box';
-import dynamic from 'next/dynamic';
-import Header from '@/components/layout/Header';
-import Footer from '@/components/layout/Footer';
-import HeroSection from '@/components/sections/HeroSection';
-import CompaniesSection from '@/components/sections/CompaniesSection';
-import ServicesSection from '@/components/sections/ServicesSection';
-import BenefitsSection from '@/components/sections/BenefitsSection';
-import WhyChooseSection from '@/components/sections/WhyChooseSection';
-import TrustSection from '@/components/sections/TrustSection';
-import CTASection from '@/components/sections/CTASection';
-import ContactSection from '@/components/sections/ContactSection';
+import React from 'react'
+import type { Metadata } from 'next'
+import Navbar from '@/components/Navbar'
+import Hero from '@/components/Hero'
+import LogoBar from '@/components/LogoBar'
+import CoreServices from '@/components/CoreServices'
+import Benefits from '@/components/Benefits'
+import WhyChoose from '@/components/WhyChoose'
+import Trust from '@/components/Trust'
+import CTA from '@/components/CTA'
+import Contact from '@/components/Contact'
+import PostSetup from '@/components/PostSetup'
+import Footer from '@/components/Footer'
 
-// Lazy load below-the-fold sections
-const PostSetupSection = dynamic(
-  () => import('@/components/sections/PostSetupSection'),
-  {
-    loading: () => (
-      <Box sx={{ py: 10, textAlign: 'center', color: 'text.secondary' }}>
-        Loading...
-      </Box>
-    ),
-  }
-);
+export const metadata: Metadata = {
+  title: 'Saudi Business Setup & Premium Residency | Ai Minds',
+  description:
+    'Launch your business in Saudi Arabia and unlock premium residency with Ai Minds. Fast-track company setup, licensing, and full investor support.'
+}
 
-export default function HomePage() {
+export default function Page() {
   return (
     <>
-      <Header />
-      <Box component='main'>
-        <HeroSection />
-        <CompaniesSection />
-        <ServicesSection />
-        <BenefitsSection />
-        <WhyChooseSection />
-        <TrustSection />
-        <CTASection />
-        <Suspense
-          fallback={<Box sx={{ py: 10, textAlign: 'center' }}>Loading...</Box>}
-        >
-          <PostSetupSection />
-        </Suspense>
-        <ContactSection />
-      </Box>
+      <Navbar />
+      <Hero />
+      <LogoBar />
+      <CoreServices />
+      <Benefits />
+      <WhyChoose />
+      <Trust />
+      <CTA />
+      <Contact />
+      <PostSetup />
       <Footer />
     </>
-  );
+  )
 }

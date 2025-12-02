@@ -1,55 +1,40 @@
-import type { Metadata } from 'next';
-import ThemeRegistry from '@/components/ThemeRegistry';
-import { siteMetadata } from './metadata';
-import './globals.css';
+import React from 'react'
+import type { Metadata } from 'next'
+import { Poppins, Inter } from 'next/font/google'
+import './globals.css'
+import ThemeRegistry from '@/components/ThemeRegistry'
 
-export const metadata: Metadata = siteMetadata;
+// Load primary fonts used in the Figma / HTML export
+const poppins = Poppins({
+  weight: ['400', '500', '600', '700'],
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-poppins'
+})
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+const inter = Inter({
+  weight: ['400', '500', '600', '700'],
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-inter'
+})
+
+export const metadata: Metadata = {
+  title: 'Ai Minds - Saudi Business Setup',
+  description:
+    'A premium landing page for business setup and residency services in Saudi Arabia.'
+}
+
+interface RootLayoutProps {
+  readonly children: React.ReactNode
+}
+
+export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang='en'>
-      <head>
-        <link rel='canonical' href='https://alminia.com' />
-        <script
-          type='application/ld+json'
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'Organization',
-              name: 'Al Minia Company',
-              url: 'https://alminia.com',
-              logo: 'https://alminia.com/images/Container.png',
-              description:
-                'Business setup and premium residency services in Saudi Arabia',
-              address: {
-                '@type': 'PostalAddress',
-                addressCountry: 'SA',
-                addressLocality: 'Al-Qayyah',
-                streetAddress: 'Makkah St.',
-              },
-              contactPoint: {
-                '@type': 'ContactPoint',
-                telephone: '+966-55-036-8888',
-                contactType: 'Customer Service',
-                email: 'info@alminia.com',
-              },
-              sameAs: [
-                'https://www.facebook.com',
-                'https://www.twitter.com',
-                'https://www.linkedin.com',
-                'https://www.instagram.com',
-              ],
-            }),
-          }}
-        />
-      </head>
-      <body>
+    <html lang='en' className={`${poppins.variable} ${inter.variable}`}>
+      <body className={poppins.className}>
         <ThemeRegistry>{children}</ThemeRegistry>
       </body>
     </html>
-  );
+  )
 }

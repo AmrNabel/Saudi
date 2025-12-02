@@ -1,106 +1,101 @@
-# Saudi Arabia Business Setup Landing Page
+## Ai Minds — Saudi Business Setup Landing Page
 
-A fully optimized Next.js 15 landing page for Saudi Arabia business setup and premium residency services.
+This is a marketing/landing site for Ai Minds' **Saudi business setup and post-setup services**, built with **Next.js 14 (App Router)** and **Material UI (MUI)**.
 
-## Features
+The repo contains a pixel-perfect implementation of the provided design, with responsive sections such as Hero, Core Services, Benefits, Trust, Post-Setup, CTA, Contact, and Footer.
 
-- ✅ Next.js 15 with App Router
-- ✅ TypeScript with strict mode
-- ✅ Material UI (MUI) v6 with custom theme
-- ✅ Fully responsive (mobile-first)
-- ✅ SEO optimized (metadata, Open Graph, JSON-LD)
-- ✅ Performance optimized (dynamic imports, code splitting)
-- ✅ Accessibility compliant (WCAG 2.1 AA)
-- ✅ All layouts use MUI Box (no Grid, no absolute positioning)
+## Tech stack
 
-## Getting Started
+- **Framework**: Next.js 14 (App Router, `app/` directory)
+- **UI library**: MUI (`@mui/material`, `@emotion/*`)
+- **Icons**: `lucide-react` + custom SVG/PNG assets under `public/`
+- **Language**: TypeScript
+- **Package manager**: Yarn v1
 
-### Prerequisites
+## Getting started
 
-- Node.js 18+
-- npm or yarn
+### 1. Prerequisites
 
-### Installation
+- **Node.js**: 18+ (recommended: latest LTS)
+- **Yarn**: Classic (v1.x)
+
+### 2. Install dependencies
+
+From the project root:
 
 ```bash
-# Install dependencies
-npm install
-
-# Run development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Start production server
-npm start
-
-# Type checking
-npm run type-check
-
-# Linting
-npm run lint
+yarn install
 ```
 
-## Project Structure
+### 3. Run the dev server
 
-```
-.
-├── app/                    # Next.js App Router
-│   ├── layout.tsx         # Root layout with theme
-│   ├── page.tsx           # Home page
-│   ├── globals.css        # Global styles
-│   └── metadata.ts        # SEO metadata
-├── components/
-│   ├── layout/            # Header, Footer
-│   ├── sections/          # All page sections
-│   ├── ui/                # Reusable UI components
-│   └── common/            # Logo, Button
-├── hooks/                 # Custom React hooks
-├── theme/                 # MUI theme configuration
-├── types/                 # TypeScript type definitions
-└── public/                # Static assets
-    └── images/            # Image assets
+```bash
+yarn dev
 ```
 
-## Sections
+- App will be available at `http://localhost:3000`.
+- Hot reload is enabled; edits to files in `app/` and `components/` will refresh automatically.
 
-1. **Header** - Navigation with logo and CTA
-2. **Hero** - Main headline with background image
-3. **Companies** - Partner company logos
-4. **Services** - Core services grid
-5. **Benefits** - Premium residency benefits
-6. **Why Choose** - Investment benefits
-7. **Trust** - Trust indicators
-8. **CTA** - Call-to-action section
-9. **Post-Setup** - Support services
-10. **Contact** - Contact form and information
-11. **Footer** - Multi-column footer
+### 4. Type-check, lint, and format
 
-## Image Assets
+- **TypeScript check** (no emit):
 
-Place optimized images in the following directories:
+```bash
+npx tsc --noEmit
+```
 
-- `public/images/hero-background.jpg` - Hero section background
-- `public/images/companies/*.png` - Company logos
-- `public/images/benefits/*.jpg` - Benefits section images
-- `public/images/cta-image.jpg` - CTA section image
-- `public/images/world-map-bg.png` - Contact section background
+- **ESLint**:
 
-## Performance Targets
+```bash
+yarn lint
+```
 
-- Lighthouse Performance: ≥ 95
-- Lighthouse Accessibility: ≥ 95
-- Lighthouse SEO: 100
-- Lighthouse Best Practices: ≥ 95
+- **Prettier formatting** (already configured via `.prettierrc`):
 
-## Browser Support
+```bash
+yarn format
+```
 
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
+### 5. Production build & start
 
-## License
+- Create an optimized production build:
 
-Copyright © 2024 Al Minia Company. All rights reserved.
+```bash
+yarn build
+```
+
+- Start the production server (after a successful build):
+
+```bash
+yarn start
+```
+
+By default this also serves on `http://localhost:3000`.
+
+## Project structure
+
+- `app/layout.tsx` – Root layout (HTML shell, MUI theme provider, global styles).
+- `app/page.tsx` – Main landing page that composes all section components.
+- `app/contact/page.tsx` – Dedicated contact page.
+- `components/` – Reusable UI sections and building blocks:
+  - `Navbar.tsx`, `Hero.tsx`, `CoreServices.tsx`, `Benefits.tsx`, `Trust.tsx`,
+    `PostSetup.tsx`, `CTA.tsx`, `Contact.tsx`, `Footer.tsx`, `LogoBar.tsx`, etc.
+  - `ThemeRegistry.tsx` – MUI theme + Emotion cache setup for App Router.
+- `public/` – Static assets (icons, images such as `hero-background.png`, office photos, etc.).
+- `theme.ts` – Central MUI theme configuration.
+- `types.ts` – Shared TypeScript types for component props.
+- `next.config.mjs` – Next.js configuration.
+
+## Environment variables
+
+Currently the app does **not** require any external API keys to run. If you add integrations (e.g., form submission API, analytics, or third-party services), create a `.env.local` file in the project root and expose variables through Next.js runtime configuration as needed.
+
+## Deployment
+
+You can deploy this project on any platform that supports Next.js (e.g. Vercel, Netlify, Render, custom Node server):
+
+1. Ensure a successful production build locally: `yarn build`.
+2. Configure the platform to run the **build command** `yarn build` and the **start command** `yarn start` (or let your hosting provider handle Next.js automatically, as Vercel does).
+3. Set any required environment variables in your hosting dashboard.
+
+This README now reflects the actual project and does not depend on AI Studio–specific tooling or links.
